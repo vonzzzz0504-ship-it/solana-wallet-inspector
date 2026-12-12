@@ -86,6 +86,9 @@ const PAGE = `<!doctype html>
     <input id="address" placeholder="Alamat wallet Solana (base58)" autocomplete="off" required>
     <button type="submit">Buat digest</button>
   </form>
+  <p class="sub">Belum punya alamat untuk dicoba?
+    <a href="#" id="example">Pakai wallet contoh</a> — dompet kecil berisi
+    token long-tail dan NFT.</p>
   <div id="result"></div>
   <footer>Data harga, likuiditas &amp; keamanan token:
     <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko API</a> ·
@@ -94,8 +97,21 @@ const PAGE = `<!doctype html>
 <script>
 const form = document.getElementById('form');
 const result = document.getElementById('result');
-const usd = (v) => v === null ? '-' : '$' + v.toLocaleString('id-ID', {maximumFractionDigits: v >= 100 ? 0 : 2});
+document.getElementById('example').addEventListener('click', (event) => {
+  event.preventDefault();
+  document.getElementById('address').value =
+    'M2mx93ekt1fmXSVkTrUL9xVFHkmME8HTUi5Cyc5aF7K';
+  form.requestSubmit();
+});
+const usd = (v) => v === null ? '-' : '$' + v.toLocaleString('id-ID', {
+  minimumFractionDigits: Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 1 ? 2 : 4,
+  maximumFractionDigits: Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 1 ? 2 : 4});
 const pct = (v) => v === null ? '-' : (v > 0 ? '+' : '') + v.toFixed(1).replace('.', ',') + '%';
+const preset = new URLSearchParams(location.search).get('address');
+if (preset) {
+  document.getElementById('address').value = preset;
+  setTimeout(() => form.requestSubmit(), 50);
+}
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const address = document.getElementById('address').value.trim();
@@ -114,8 +130,17 @@ form.addEventListener('submit', async (event) => {
       '<div class="card"><div class="total">' + usd(data.totalValueUsd) + '</div>' +
       data.narrative.map((line) => '<p>' + line + '</p>').join('') +
       (data.warnings.length ? '<p class="flags">' + data.warnings.join(' ') + '</p>' : '') +
-      '<p><a href="/card.svg?address=' + encodeURIComponent(address) + '" target="_blank" rel="noopener">Kartu ringkasan untuk dibagikan (SVG)</a></p></div>' +
+      '<p><button type="button" id="copy">Salin ringkasan</button> ' +
+      '<a href="/card.svg?address=' + encodeURIComponent(address) + '" target="_blank" rel="noopener">Buka kartu ringkasan (SVG)</a></p>' +
+      '<img alt="Kartu ringkasan Dompetku Minggu Ini" style="width:100%;border-radius:12px" src="/card.svg?address=' + encodeURIComponent(address) + '"></div>' +
       (rows ? '<div class="card"><table><tr><th>Token</th><th>Nilai</th><th>Risiko</th></tr>' + rows + '</table></div>' : '');
+    const copy = document.getElementById('copy');
+    if (copy) copy.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(
+        'Dompetku Minggu Ini\\n' + data.narrative.join('\\n') +
+        '\\nData harga & likuiditas: CoinGecko API');
+      copy.textContent = 'Tersalin';
+    });
   } catch (error) {
     result.innerHTML = '<div class="card">Error: ' + error.message + '</div>';
   }

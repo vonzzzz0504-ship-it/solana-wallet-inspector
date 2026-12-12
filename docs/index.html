@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dompetku Minggu Ini — Demo Digest Wallet Solana</title>
+<style>
+  body { font-family: system-ui, sans-serif; background:#0f172a; color:#e2e8f0; margin:0; padding:24px; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 2rem; margin-bottom: 4px; }
+  .sub { color:#94a3b8; }
+  .banner { background:#422006; border:1px solid #f59e0b; color:#fde68a;
+    border-radius:12px; padding:14px 18px; margin:20px 0; }
+  .card { background:#1e293b; border-radius:14px; padding:20px; margin:16px 0; }
+  .total { font-size:2.2rem; font-weight:800; color:#14f195; }
+  table { width:100%; border-collapse:collapse; }
+  td, th { padding:8px 4px; border-bottom:1px solid #334155; text-align:left; vertical-align:top; }
+  .tinggi { color:#f87171; } .sedang { color:#fbbf24; } .rendah { color:#34d399; }
+  .flags { color:#94a3b8; font-size:.85rem; }
+  img.card-img { width:100%; border-radius:12px; }
+  footer { color:#64748b; font-size:.85rem; margin-top:32px; }
+  a { color:#14f195; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dompetku Minggu Ini</h1>
+  <p class="sub">Digest mingguan wallet Solana berbahasa Indonesia: nilai
+  dompet, token long-tail yang dipegang, dan bendera risikonya — tanpa jargon.</p>
+  <div class="banner"><strong>Demo statis.</strong> Halaman ini menampilkan
+  digest contoh yang direkam 12 Desember 2026 dari data live CoinGecko
+  Analyst + Helius, karena kunci API tidak boleh ditaruh di browser.
+  Aplikasi live-nya jalan dari repo:
+  <a href="https://github.com/vonzzzz0504-ship-it/solana-wallet-inspector">github.com/vonzzzz0504-ship-it/solana-wallet-inspector</a>
+  (<code>npm install &amp;&amp; npm run serve</code>), lalu tempel alamat
+  wallet Solana apa pun.</div>
+  <div id="result"><div class="card">Memuat digest contoh…</div></div>
+  <div class="card">
+    <h2>Kartu ringkasan untuk dibagikan</h2>
+    <img class="card-img" src="screenshots/share-card.png"
+      alt="Kartu ringkasan Dompetku Minggu Ini">
+  </div>
+  <footer>Data harga, likuiditas &amp; keamanan token:
+    <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko API</a> ·
+    Kepemilikan &amp; transaksi: Helius. Bukan nasihat keuangan.</footer>
+</main>
+<script>
+const usd = (v) => v === null ? '-' : '$' + v.toLocaleString('id-ID', {
+  minimumFractionDigits: Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 1 ? 2 : 4,
+  maximumFractionDigits: Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 1 ? 2 : 4});
+const pct = (v) => v === null ? '-' : (v > 0 ? '+' : '') + v.toFixed(1).replace('.', ',') + '%';
+fetch('sample-digest.json').then((r) => r.json()).then((data) => {
+  const rows = data.tokens.slice(0, 10).map((t) =>
+    '<tr><td><strong>' + (t.symbol || t.name) + '</strong>' +
+    (t.risk.flags.length ? '<div class="flags">' + t.risk.flags.join('; ') + '</div>' : '') +
+    '</td><td>' + usd(t.valueUsd) + '<div class="flags">' + pct(t.priceChange24hPct) + ' 24j</div></td>' +
+    '<td class="' + t.risk.level + '">risiko ' + t.risk.level +
+    '<div class="flags">' + t.risk.score + '/100</div></td></tr>').join('');
+  document.getElementById('result').innerHTML =
+    '<div class="card"><div class="total">' + usd(data.totalValueUsd) + '</div>' +
+    '<p class="flags">Wallet contoh ' + data.address + ' · direkam ' +
+    data.generatedAt.slice(0, 10) + ' · mode CoinGecko: ' + data.coinGeckoMode + '</p>' +
+    data.narrative.map((line) => '<p>' + line + '</p>').join('') + '</div>' +
+    '<div class="card"><table><tr><th>Token</th><th>Nilai</th><th>Risiko</th></tr>' +
+    rows + '</table></div>';
+}).catch((error) => {
+  document.getElementById('result').innerHTML =
+    '<div class="card">Gagal memuat digest contoh: ' + error.message + '</div>';
+});
+</script>
+</body>
+</html>

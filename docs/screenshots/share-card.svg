@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0f172a"/>
+  <rect width="1200" height="8" fill="#14f195"/>
+  <text x="64" y="92" font-size="44" fill="#ffffff" font-weight="700" font-family="system-ui, sans-serif">Dompetku Minggu Ini</text>
+  <text x="64" y="136" font-size="24" fill="#94a3b8" font-family="system-ui, sans-serif">M2mx93…c5aF7K · Solana</text>
+  <text x="1136" y="92" font-size="52" fill="#14f195" font-weight="700" text-anchor="end" font-family="system-ui, sans-serif">$0,2661</text>
+  <g font-family="system-ui, sans-serif">
+  <text x="64" y="300" font-size="30" fill="#e2e8f0" font-weight="600">ANTS</text>
+  <text x="1136" y="300" font-size="30" fill="#e2e8f0" text-anchor="end">$0,0035</text>
+  <text x="64" y="334" font-size="22" fill="#94a3b8">+4,1% 24 jam</text>
+  <text x="1136" y="334" font-size="22" fill="#f87171" text-anchor="end">risiko tinggi 55/100</text>
+  <text x="64" y="364" font-size="30" fill="#e2e8f0" font-weight="600">MARCO</text>
+  <text x="1136" y="364" font-size="30" fill="#e2e8f0" text-anchor="end">$0,0010</text>
+  <text x="64" y="398" font-size="22" fill="#94a3b8">0,0% 24 jam</text>
+  <text x="1136" y="398" font-size="22" fill="#f87171" text-anchor="end">risiko tinggi 75/100</text>
+  <text x="64" y="428" font-size="30" fill="#e2e8f0" font-weight="600">NFT</text>
+  <text x="1136" y="428" font-size="30" fill="#e2e8f0" text-anchor="end">-</text>
+  <text x="64" y="462" font-size="22" fill="#94a3b8">- 24 jam</text>
+  <text x="1136" y="462" font-size="22" fill="#fbbf24" text-anchor="end">risiko sedang 40/100</text>
+  <text x="64" y="492" font-size="30" fill="#e2e8f0" font-weight="600">Shoebox</text>
+  <text x="1136" y="492" font-size="30" fill="#e2e8f0" text-anchor="end">-</text>
+  <text x="64" y="526" font-size="22" fill="#94a3b8">- 24 jam</text>
+  <text x="1136" y="526" font-size="22" fill="#fbbf24" text-anchor="end">risiko sedang 40/100</text>
+  </g>
+  <text x="64" y="566" font-size="22" fill="#cbd5e1" font-family="system-ui, sans-serif">Dompet ini bernilai sekitar $0,2661 (0,0045 SOL + 5 token, dan juga memegang NFT).</text>
+  <text x="64" y="600" font-size="18" fill="#64748b" font-family="system-ui, sans-serif">Data harga &amp; likuiditas: CoinGecko API · Kepemilikan: Helius DAS</text>
+</svg>

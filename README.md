@@ -12,6 +12,13 @@ Consumer Apps. Pengguna sasarannya ritel Indonesia pemula yang memegang
 token-token long-tail Solana dan tidak membaca dashboard trader berbahasa
 Inggris.
 
+Demo statis (digest contoh terekam, berlabel jelas):
+<https://vonzzzz0504-ship-it.github.io/solana-wallet-inspector/>
+
+![Digest web Dompetku Minggu Ini](docs/screenshots/digest-web.png)
+
+![Kartu ringkasan untuk dibagikan](docs/screenshots/share-card.png)
+
 ## Yang dibangun sejak 1 Desember 2026 (jendela hackathon)
 
 Repo ini dimulai 12 Desember 2026 sebagai CLI pemeriksa wallet
