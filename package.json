@@ -1,1 +1,33 @@
-{"author":"","dependencies":{"dotenv":"^18.0.10"},"description":"CLI TypeScript untuk memeriksa saldo, aset DAS, dan transaksi terakhir wallet Solana via Helius API.","devDependencies":{"@types/node":"^26.6.12","tsx":"^4.23.15","typescript":"^7.0.2"},"keywords":["solana","helius","das","cli"],"license":"ISC","main":"dist/src/index.js","name":"solana-wallet-inspector","scripts":{"build":"tsc","start":"tsx src/index.ts","test":"tsx --test test/inspector.test.ts","typecheck":"tsc --noEmit"},"type":"module","version":"1.0.0"}
+{
+  "author": "",
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  },
+  "description": "Dompetku Minggu Ini: digest wallet Solana berbahasa Indonesia (Helius DAS + CoinGecko Onchain) di atas CLI solana-wallet-inspector.",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "keywords": [
+    "solana",
+    "helius",
+    "coingecko",
+    "wallet",
+    "digest",
+    "long-tail"
+  ],
+  "license": "ISC",
+  "main": "dist/src/index.js",
+  "name": "solana-wallet-inspector",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsx src/index.ts",
+    "test": "tsx --test test/inspector.test.ts test/digest.test.ts",
+    "typecheck": "tsc --noEmit",
+    "digest": "tsx src/digest.ts",
+    "serve": "tsx src/server.ts"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

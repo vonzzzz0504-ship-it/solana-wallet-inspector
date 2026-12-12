@@ -334,6 +334,54 @@ export async function getAssets(
   return parseAssets(result, 10);
 }
 
+export interface Holding {
+  mint: string;
+  name: string;
+  symbol: string | null;
+  /** Jumlah token dalam satuan UI (sudah dibagi 10^decimals). */
+  amount: number;
+}
+
+/** Parse hanya aset fungible (token) dari hasil DAS, untuk digest. */
+export function parseHoldings(result: unknown): Holding[] {
+  if (!isRecord(result) || !Array.isArray(result.items)) return [];
+
+  const holdings: Holding[] = [];
+  for (const item of result.items) {
+    const asset = isRecord(item) ? item : {};
+    const kind = asString(asset.interface);
+    if (kind !== "FungibleToken" && kind !== "FungibleAsset") continue;
+    const tokenInfo = isRecord(asset.token_info) ? asset.token_info : {};
+    const balance = asNumber(tokenInfo.balance);
+    const decimals = asNumber(tokenInfo.decimals) ?? 0;
+    const mint = asString(asset.id);
+    if (!mint || balance === null || balance <= 0) continue;
+    const content = isRecord(asset.content) ? asset.content : {};
+    const metadata = isRecord(content.metadata) ? content.metadata : {};
+    holdings.push({
+      mint,
+      name: asString(metadata.name) ?? shorten(mint),
+      symbol: asString(metadata.symbol),
+      amount: balance / 10 ** decimals,
+    });
+  }
+  return holdings;
+}
+
+export async function getHoldings(
+  network: SolanaNetwork,
+  apiKey: string,
+  address: string,
+): Promise<Holding[]> {
+  const result = await rpcCall(network, apiKey, "getAssetsByOwner", {
+    ownerAddress: address,
+    page: 1,
+    limit: 100,
+    displayOptions: { showFungible: true },
+  });
+  return parseHoldings(result);
+}
+
 export async function getRecentTransactions(
   network: SolanaNetwork,
   apiKey: string,
